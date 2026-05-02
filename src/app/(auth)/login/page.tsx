@@ -44,6 +44,13 @@ function LoginForm() {
 
         if (profile) {
           useAuthStore.getState().setSession(data.user, profile);
+          
+          // Auto-redirect admins to admin panel if no specific redirect
+          if ((profile.role === 'admin' || profile.role === 'manager') && redirect === '/') {
+            router.push('/admin');
+            router.refresh();
+            return;
+          }
         }
 
         router.push(redirect);
